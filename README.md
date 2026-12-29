@@ -14,7 +14,7 @@ It runs in the browser, best on a computer with a graphics card. The first start
 
 `index.html` is the complete world. Everybody who opens it sees the same people at the same moment, because the city lives by the clock and by the news. Nothing has to run for that.
 
-A free nightly job on GitHub (`nightly.sh`, started by `.github/workflows/keep.yml`) binds the days that have passed into the folder `life`, so that the page starts quickly. By hand it is `node keep.mjs .` (Node 20 or newer). If nobody does it, the page still works; it only needs about three seconds longer to start for every day that has passed.
+A free nightly job on GitHub (`nightly.sh`, started by `.github/workflows/keep.yml`) binds the days that have passed into the folder `life`, so that the page starts quickly. Beside the days (`day-`, `page-`) it lays small files (`far-`, `gist-`, `near-`, `old-`, `past-`), so that a visitor only loads what they look at: the land from afar first, a house when they come near it, an old day when they open it. By hand it is `node keep.mjs .` (Node 20 or newer). If nobody does it, the page still works; it only needs about three seconds longer to start for every day that has passed.
 
 The nightly job replaces its own last commit. Before changing anything by hand, fetch first and start from `origin/main`; never force a push.
 

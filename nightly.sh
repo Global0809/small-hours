@@ -13,6 +13,14 @@ node -e '
   const fs = require("fs"), list = JSON.parse(fs.readFileSync("life/index.json"));
   for (const k of ["page", "day"]) for (const n of list[k + "s"]) fs.accessSync(`life/${k}-${n}.bin`);
 ' || { echo "::error::The list of days does not fit the files. Nothing was stored."; exit 1; }
+# Beside them lie small files, so that a visitor only loads what they look at. If one is missing, the list
+# stops naming them: the page then reads the whole days, as it used to, and the next run lays them out again.
+node -e '
+  const fs = require("fs"), f = "life/index.json", list = JSON.parse(fs.readFileSync(f)), m = list.more; if (!m) process.exit(0);
+  const all = [...m.n.flatMap((n) => ["far-" + n, "gist-" + n]), ...Array.from({ length: m.old }, (_, d) => "old-" + d), ...m.past.map((c) => "past-" + c)];
+  const gone = all.filter((k) => !fs.existsSync("life/" + k + ".bin")); if (!gone.length) process.exit(0);
+  delete list.more; fs.writeFileSync(f, JSON.stringify(list)); console.log("missing:", gone.join(" ")); process.exit(1);
+' || warn "Some of the small files are missing."
 git add -A life
 if git diff --cached --quiet; then
   echo "Nothing new to store."
@@ -37,3 +45,6 @@ today=$(( ($(date -u +%s) - $(date -u -d 2026-12-25 +%s)) / 86400 ))
 now=$(live)
 echo "The live page is at day ${now:-0}, today is day $today."
 [ $(( today - ${now:-0} )) -le 3 ] || { echo "::error::The live page is $(( today - ${now:-0} )) days behind."; exit 1; }
+
+# 6. Or if the small files could not be made: every visitor then loads all old days. Everything else is stored by now.
+grep -q '"more":' life/index.json || { echo "::error::The small files are missing. Visitors load all old days."; exit 1; }
