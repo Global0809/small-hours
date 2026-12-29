@@ -2,6 +2,8 @@
 
 A living city inside a pocket watch. One of our hours is one of their years. The people there are born, fall in love, invent things and grow old, whether somebody is watching or not, and real news from our world reaches them.
 
+Since 29 December 2026, 13:00 UTC, they build whatever they like, for as long as they like: every plan is their own, and none is used twice. The red **LIVE** button shows the building sites as they are at this very second.
+
 **Open it: https://global0809.github.io/small-hours/**
 
 It runs in the browser, best on a computer with a graphics card. The first start can take up to a minute.
@@ -17,4 +19,4 @@ The nightly job replaces its own last commit. Before changing anything by hand, 
 ## Credits
 
 - three.js, MIT licence, copyright the three.js authors
-- Daily events: Wikipedia, Portal:Current events, CC BY-SA 4.0
+- Daily events and what the people read: Wikipedia (Portal:Current events, the article of the day, On this day), CC BY-SA 4.0
