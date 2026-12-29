@@ -25,12 +25,10 @@ else
   git push -q --force-with-lease origin "HEAD:$GITHUB_REF_NAME" || warn "The new days could not be stored."
 fi
 
-# 3. Renew the page if visitors still get an older one. A push from here does not do that by itself.
+# 3. See to it that visitors get the new day. The push usually sets that going by itself; if nothing has happened after a while, ask for it.
 newest=$(ls life | sed -n 's/^page-\([0-9]*\)\.bin$/\1/p' | sort -n | tail -1)
-if [ "$(live)" != "$newest" ]; then
-  gh api --silent -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || warn "The page could not be renewed."
-  for i in $(seq 20); do sleep 15; [ "$(live)" = "$newest" ] && break; done
-fi
+arrived() { for i in $(seq "$1"); do [ "$(live)" = "$newest" ] && return 0; sleep 15; done; return 1; }
+arrived 10 || { gh api --silent -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || warn "The page could not be renewed."; arrived 20; }
 
 # 4. GitHub switches a timetable off after 60 days without any activity. This keeps it on.
 gh api --silent -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/keep.yml/enable" || warn "The timetable could not be confirmed."
