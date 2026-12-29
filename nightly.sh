@@ -21,8 +21,7 @@ else
   git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
   # Only the newest commit of this kind is kept, otherwise the repository would grow by more than 2 MB every night.
   if [ "$(git log -1 --format=%s)" = "Nightly update" ]; then again="--amend --reset-author"; else again=""; fi
-  git commit -q $again -m "Nightly update"
-  git push -q --force-with-lease origin "HEAD:$GITHUB_REF_NAME" || warn "The new days could not be stored."
+  { git commit -q --allow-empty $again -m "Nightly update" && git push -q --force-with-lease origin "HEAD:$GITHUB_REF_NAME"; } || warn "The new days could not be stored."
 fi
 
 # 3. See to it that visitors get the new day. The push usually sets that going by itself; if nothing has happened after a while, ask for it.
