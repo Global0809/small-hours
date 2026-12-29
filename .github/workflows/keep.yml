@@ -1,0 +1,28 @@
+# The timetable: starts nightly.sh every night, so that the page always opens quickly.
+name: Nightly update
+on:
+  schedule:
+    - cron: '20 0 * * *' # shortly after midnight (UTC)
+    - cron: '50 6 * * *' # a second look, in case the first one did not come through
+  workflow_dispatch:
+permissions:
+  contents: write # to store the new day
+  pages: write # to renew the page
+  actions: write # to keep this timetable switched on
+concurrency:
+  group: nightly-update
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: bash nightly.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
